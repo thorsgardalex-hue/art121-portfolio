@@ -192,6 +192,24 @@
   .pager a{text-decoration:none;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px)}
   .pager small{display:block;font-family:var(--sans);color:var(--ink-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
 
+  /* ===== ZINE READER ===== */
+  .zine{scroll-margin-top:72px;background:var(--dark);padding:clamp(20px,4vw,56px) var(--gut) 28px;color:var(--cream)}
+  .zine .spread{display:flex;justify-content:center;align-items:center;gap:2px;max-width:1100px;margin:0 auto;min-height:min(78vh,60vw)}
+  .zine .spread img{height:min(78vh,74vw);width:auto;max-width:50%;object-fit:contain;box-shadow:0 40px 80px rgba(0,0,0,.5);cursor:zoom-in}
+  .zine .spread.single img{max-width:100%;height:min(78vh,140vw)}
+  .zine .bar{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,20px);margin-top:26px}
+  .zine .bar button{white-space:nowrap;font:inherit;font-size:14.5px;font-weight:600;line-height:1;border-radius:999px;padding:13px 20px;border:1px solid rgba(231,217,203,.6);background:transparent;color:var(--cream);cursor:pointer}
+  .zine .bar button:hover:not(:disabled){background:var(--cream);color:var(--ink)}
+  .zine .bar button:disabled{opacity:.3;cursor:default}
+  .zine .count{white-space:nowrap;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(231,217,203,.75);min-width:13ch;text-align:center}
+  .sheet{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:22px}
+  .sheet button{padding:0;border:1px solid var(--line);background:var(--dark);cursor:pointer;position:relative;display:block}
+  .sheet button img{width:100%;aspect-ratio:396/612;object-fit:cover;opacity:.8;transition:opacity .15s}
+  .sheet button:hover img,.sheet button.on img{opacity:1}
+  .sheet button.on{outline:2px solid var(--accent);outline-offset:2px}
+  .sheet button span{position:absolute;left:4px;bottom:3px;font-size:10px;letter-spacing:.08em;color:var(--cream);text-shadow:0 1px 3px #000}
+  @media(max-width:900px){.sheet{grid-template-columns:repeat(5,1fr)}}
+
   /* ===== ABOUT ===== */
   .about-head{padding:clamp(48px,8vh,96px) 0 48px;display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end}
   .about-head h1{font-size:clamp(44px,7vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 22px}
@@ -244,11 +262,11 @@
     <div class="hero">
       <div class="top">
         <div class="eyebrow accent">Studio portfolio · Fall 2026</div>
-        <div class="eyebrow">Three projects, one argument</div>
+        <div class="eyebrow">Culture jam · Video remix · Zine</div>
       </div>
       <h1>Push a button, and the work <span class="squig orange">disappears.<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 7 C 20 2, 35 9, 50 5 S 80 2, 98 6"/></svg></span></h1>
       <div class="below">
-        <p class="lead">Every ad for an “automatic” machine shows the user and never the worker. In Photoshop, in found footage, and soon on paper, this term's work puts the people back in the picture.</p>
+        <p class="lead">Every ad for an “automatic” machine shows the user and never the worker. In Photoshop and in found footage, this term's work puts the people back in the picture. Then a zine goes home to the bookshelf.</p>
         <div class="right btns">
           <a class="btn solid" href="#project-1">Culture Jam →</a>
           <a class="btn" href="#project-2">Video Remix</a>
@@ -308,14 +326,15 @@
   </div>
 
   <div class="wrap">
-    <a class="exhibit soon" href="#project-3">
-      <div class="img"><span>Coming Week 10</span></div>
+    <a class="exhibit" href="#project-3">
+      <div class="img wide"><span class="corner">Project 3</span><img src="assets/project3-thumb.jpg" alt="Haunted Shelves: three pages from the zine, the cover, The Riverside Shakespeare, and a cap that reads Born to Read, Forced to Work"></div>
       <div>
         <div class="num">03</div>
-        <div class="eyebrow">Artist Zine · Print · In progress</div>
-        <h3>Artist Zine</h3>
-        <div class="thesis">The term's images, sources and process, folded into something you can hold.</div>
-        <span class="cta">Read the plan →</span>
+        <div class="eyebrow">Artist Zine · 20 pages · 5.5 × 8.5 in</div>
+        <h3>Haunted Shelves</h3>
+        <div class="thesis">A zine about being kept by books.</div>
+        <p class="desc">Twenty sepia pages of photographs and short captions: my own shelves, the notes I write back, the list of books I haven't met yet, and the bookstore aisles where everyone else's ghosts are kept.</p>
+        <span class="cta">Read the zine →</span>
       </div>
     </a>
   </div>
@@ -456,7 +475,7 @@
 
     <div class="pager">
       <a href="#project-1"><small>Previous</small>← 01 · The Fourth Column</a>
-      <a href="#project-3" style="text-align:right"><small>Next</small>03 · Artist Zine →</a>
+      <a href="#project-3" style="text-align:right"><small>Next</small>03 · Haunted Shelves →</a>
     </div>
   </div>
 </div>
@@ -466,17 +485,43 @@
   <div class="wrap">
     <div class="phead">
       <div class="bignum" aria-hidden="true">03</div>
-      <div class="eyebrow accent">Project 3 · Artist Zine · Due Week 10</div>
-      <h1>Artist Zine</h1>
-      <p class="thesis">The term's images, sources and process, folded into something you can hold.</p>
-      <div><span class="pill">Zine</span><span class="pill">Print layout</span><span class="pill">Collage</span><span class="pill">In progress</span></div>
+      <div class="eyebrow accent">Project 3 · Artist Zine · December 2026</div>
+      <h1>Haunted Shelves</h1>
+      <p class="thesis">A zine about being kept by books.</p>
+      <div><span class="pill">Zine</span><span class="pill">Photography</span><span class="pill">Print layout</span><span class="pill">20 pages · 5.5 × 8.5 in</span></div>
     </div>
-    <div class="st rule">
-      <div class="side"><div class="eyebrow">The plan</div></div>
+  </div>
+
+  <div class="zine" id="zine" aria-label="Haunted Shelves, page by page">
+    <div class="spread single" id="zine-spread"><img src="assets/zine/page-01.jpg" alt=""></div>
+    <div class="bar">
+      <button type="button" id="zine-prev" aria-label="Previous pages">← Back</button>
+      <span class="count" id="zine-count" aria-live="polite">Cover</span>
+      <button type="button" id="zine-next" aria-label="Next pages">Turn →</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="caption"><span>“Haunted Shelves,” 2026. Artist zine, 20 pages, 5.5 × 8.5 in. Photographs and words by Alex Thorsgard.</span><span>Arrow keys turn the page · Click a page to enlarge</span></div>
+
+    <div class="sheet" id="zine-sheet" aria-label="All 20 pages"><button type="button" data-page="1" aria-label="Go to page 1"><img src="assets/zine/thumb-01.jpg" alt="" loading="lazy"><span>1</span></button><button type="button" data-page="2" aria-label="Go to page 2"><img src="assets/zine/thumb-02.jpg" alt="" loading="lazy"><span>2</span></button><button type="button" data-page="3" aria-label="Go to page 3"><img src="assets/zine/thumb-03.jpg" alt="" loading="lazy"><span>3</span></button><button type="button" data-page="4" aria-label="Go to page 4"><img src="assets/zine/thumb-04.jpg" alt="" loading="lazy"><span>4</span></button><button type="button" data-page="5" aria-label="Go to page 5"><img src="assets/zine/thumb-05.jpg" alt="" loading="lazy"><span>5</span></button><button type="button" data-page="6" aria-label="Go to page 6"><img src="assets/zine/thumb-06.jpg" alt="" loading="lazy"><span>6</span></button><button type="button" data-page="7" aria-label="Go to page 7"><img src="assets/zine/thumb-07.jpg" alt="" loading="lazy"><span>7</span></button><button type="button" data-page="8" aria-label="Go to page 8"><img src="assets/zine/thumb-08.jpg" alt="" loading="lazy"><span>8</span></button><button type="button" data-page="9" aria-label="Go to page 9"><img src="assets/zine/thumb-09.jpg" alt="" loading="lazy"><span>9</span></button><button type="button" data-page="10" aria-label="Go to page 10"><img src="assets/zine/thumb-10.jpg" alt="" loading="lazy"><span>10</span></button><button type="button" data-page="11" aria-label="Go to page 11"><img src="assets/zine/thumb-11.jpg" alt="" loading="lazy"><span>11</span></button><button type="button" data-page="12" aria-label="Go to page 12"><img src="assets/zine/thumb-12.jpg" alt="" loading="lazy"><span>12</span></button><button type="button" data-page="13" aria-label="Go to page 13"><img src="assets/zine/thumb-13.jpg" alt="" loading="lazy"><span>13</span></button><button type="button" data-page="14" aria-label="Go to page 14"><img src="assets/zine/thumb-14.jpg" alt="" loading="lazy"><span>14</span></button><button type="button" data-page="15" aria-label="Go to page 15"><img src="assets/zine/thumb-15.jpg" alt="" loading="lazy"><span>15</span></button><button type="button" data-page="16" aria-label="Go to page 16"><img src="assets/zine/thumb-16.jpg" alt="" loading="lazy"><span>16</span></button><button type="button" data-page="17" aria-label="Go to page 17"><img src="assets/zine/thumb-17.jpg" alt="" loading="lazy"><span>17</span></button><button type="button" data-page="18" aria-label="Go to page 18"><img src="assets/zine/thumb-18.jpg" alt="" loading="lazy"><span>18</span></button><button type="button" data-page="19" aria-label="Go to page 19"><img src="assets/zine/thumb-19.jpg" alt="" loading="lazy"><span>19</span></button><button type="button" data-page="20" aria-label="Go to page 20"><img src="assets/zine/thumb-20.jpg" alt="" loading="lazy"><span>20</span></button></div>
+
+    <div class="st">
+      <div class="side">
+        <div class="eyebrow">Artist statement</div>
+        <dl>
+          <dt>Format</dt><dd>20 pages, 5.5 × 8.5 in (half letter), read as a cover, nine spreads and a back cover</dd>
+          <dt>Images</dt><dd>My own photographs, toned sepia and darkened at the edges</dd>
+          <dt>Words</dt><dd>One short caption per page or spread, set in a typewriter face</dd>
+          <dt>Places</dt><dd>My bookshelves, and a local independent bookstore</dd>
+        </dl>
+      </div>
       <div class="statement">
-        <p>Project 1 put the hidden labor on a pricing page. Project 2 put it under a narrator's voice. The zine puts it in your hands: the culture jam, stills from the remix, the research behind both, and new collage work built from the same archival sources. Images are being gathered now; the finished zine will be photographed and added here when it's done.</p>
+        <p><em>Haunted Shelves</em> is a zine about being kept by books. It starts from one idea, that every book I own is a small haunting: open one and somebody starts talking, and some of them have been dead four hundred years and still won't be quiet. The photographs are all of books and the things that collect around them. Page edges, a fraying <em>Riverside Shakespeare</em>, a review I wrote by hand, a receipt, the list of the ones I haven't met yet.</p>
+        <p>The first half stays at home. I read until the room goes dark at the edges, I write back because it's the only way I know to answer, and the unread ones stack up and wait. Every image is toned the same sepia with the corners burned in, so the pages feel lit by a single lamp, and the captions are kept to a line or two so the pictures do most of the talking.</p>
+        <p>Then the zine turns on a hat: <em>born to read, forced to work</em>. After that it leaves the house and goes where the books gather, aisle after aisle of other people's ghosts, alphabetized, and it ends on the handwritten staff-pick cards, where someone loved a book enough to leave a note. The back cover says “the end,” and then takes it back.</p>
       </div>
     </div>
+
     <div class="pager">
       <a href="#project-2"><small>Previous</small>← 02 · Leave It to the Machine</a>
       <a href="#home" style="text-align:right"><small>Back</small>All work →</a>
@@ -508,7 +553,7 @@
         <div class="eyebrow" style="margin-bottom:16px">How I got here</div>
         <p>As a Direct Support Professional at Joieful Connections, I spend my days supporting individuals with disabilities through daily living, community participation and person-centered care. That work shapes how I approach both UX and art: I pay attention to who a system is built for, and who it quietly expects to disappear.</p>
         <p>I'm an Undergraduate Research Assistant in a psychology lab studying how AI-assisted learning shapes student outcomes, and in summer 2026 I worked as a safety intern at Granite Construction, reading incident reports end to end and presenting findings to regional leadership. Reading the whole record, not the summary, is a habit I carried straight into this studio.</p>
-        <p>In ART 121 that habit became the theme of the term. My culture jam rebuilds a ChatGPT pricing page and adds the plan the ad never shows. My video remix lets a 1940 narrator promise a labor-free future over footage of the people doing the labor. The zine will gather both, with their sources, into something you can hold.</p>
+        <p>In ART 121 that habit became the theme of the term. My culture jam rebuilds a ChatGPT pricing page and adds the plan the ad never shows. My video remix lets a 1940 narrator promise a labor-free future over footage of the people doing the labor. My zine, <em>Haunted Shelves</em>, turns the same attention on my own bookshelves: twenty pages about being kept by books.</p>
       </div>
       <div>
         <div class="eyebrow" style="margin-bottom:16px">Experience</div>
@@ -559,7 +604,7 @@
 <script>
 (function(){
   var routes=['home','about','project-1','project-2','project-3'];
-  var titles={home:'Alex Thorsgard — Digital Studio Portfolio',about:'About — Alex Thorsgard','project-1':'01 · The Fourth Column — Alex Thorsgard','project-2':'02 · Leave It to the Machine — Alex Thorsgard','project-3':'03 · Artist Zine — Alex Thorsgard'};
+  var titles={home:'Alex Thorsgard — Digital Studio Portfolio',about:'About — Alex Thorsgard','project-1':'01 · The Fourth Column — Alex Thorsgard','project-2':'02 · Leave It to the Machine — Alex Thorsgard','project-3':'03 · Haunted Shelves — Alex Thorsgard'};
   function current(){var h=(location.hash||'').replace('#','');return routes.indexOf(h)>-1?h:'home';}
   function show(){
     var r=current();
@@ -582,6 +627,42 @@
   });
   lb.addEventListener('click',function(){lb.style.display='none';lbi.src='';});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.style.display='none';}});
+
+  /* zine reader: cover, nine spreads, back cover */
+  var caps=["Front cover: Haunted Shelves, a zine about being kept by books, by Alex Thorsgard, over the fanned pages of an open book", "Close view of a thick book's page edges. Caption: Every book I own is a small haunting.", "An open book standing on a table. Caption: Open one and somebody starts talking.", "The worn spine of The Riverside Shakespeare, its cloth binding fraying", "The Riverside Shakespeare from the front. Caption: Some of them have been dead four hundred years and still won't be quiet.", "The page edges of closed books in the dark. Caption: paper keeps what it's told.", "A page of a novel photographed at an angle. Caption: I read until the room goes dark at the edges.", "A handwritten book review page with favorite quotes and highlights", "The same handwritten book review. Caption: I write back. It's the only way I know to answer.", "Books lying on a shelf. Caption: They wait for me. They are very patient.", "The same stack of three paperbacks repeated three times. Caption: they stack up. they stack up. they stack up.", "A bookstore receipt held against an open book. Caption: Proof of purchase. Proof of possession.", "The cover of a book about vampire epidemics with a handwritten sticky note on it", "A fountain pen resting on a handwritten list of books. Caption: I keep a list of the ones I haven't met yet.", "A bookstore table from above with a staff pick card, a clipboard and books", "A cap embroidered Born to Read, Forced to Work. Caption: born to read. forced to work.", "Two rows of bookstore shelves. Caption: So I go where they gather.", "More bookstore shelves. Caption: aisle after aisle of other people's ghosts, alphabetized.", "Handwritten staff pick cards on bookstore shelves. Caption: Someone here loved this one enough to leave a note.", "Back cover: the end (they never really end). Haunted Shelves, photographs and words by Alex Thorsgard, ART 121, Project 3, Fall 2026"];
+  var N=caps.length, groups=[[1]];
+  for(var i=2;i<N;i+=2){groups.push([i,i+1]);}
+  groups.push([N]);
+  var g=0, sp=document.getElementById('zine-spread'), cnt=document.getElementById('zine-count'),
+      prev=document.getElementById('zine-prev'), next=document.getElementById('zine-next'),
+      tb=document.querySelectorAll('#zine-sheet button');
+  function pad(n){return (n<10?'0':'')+n;}
+  function draw(){
+    var pg=groups[g]; sp.innerHTML='';
+    sp.classList.toggle('single',pg.length===1);
+    pg.forEach(function(n){
+      var im=new Image(); im.src='assets/zine/page-'+pad(n)+'.jpg'; im.alt='Page '+n+'. '+caps[n-1];
+      im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.style.display='grid';});
+      sp.appendChild(im);
+    });
+    cnt.textContent=g===0?'Cover':(g===groups.length-1?'Back cover':'Pages '+pg[0]+'–'+pg[1]+' of '+N);
+    prev.disabled=g===0; next.disabled=g===groups.length-1;
+    tb.forEach(function(b){b.classList.toggle('on',pg.indexOf(+b.getAttribute('data-page'))>-1);});
+    var nx=groups[g+1]; if(nx){nx.forEach(function(n){(new Image()).src='assets/zine/page-'+pad(n)+'.jpg';});}
+  }
+  function go(k){g=Math.max(0,Math.min(groups.length-1,k));draw();}
+  prev.addEventListener('click',function(){go(g-1);});
+  next.addEventListener('click',function(){go(g+1);});
+  tb.forEach(function(b){b.addEventListener('click',function(){
+    var n=+b.getAttribute('data-page');
+    for(var k=0;k<groups.length;k++){if(groups[k].indexOf(n)>-1){go(k);break;}}
+    document.getElementById('zine').scrollIntoView({behavior:'smooth',block:'start'});
+  });});
+  document.addEventListener('keydown',function(e){
+    if(current()!=='project-3'||lb.style.display==='grid')return;
+    if(e.key==='ArrowRight'){go(g+1);}else if(e.key==='ArrowLeft'){go(g-1);}
+  });
+  draw();
 })();
 </script>
 </body>
